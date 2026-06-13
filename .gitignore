@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+release-artifacts/
+.vs/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+*.pdb
