@@ -50,6 +50,8 @@ public partial class MainWindow : Window
     private const int DwmwcpRound = 2;
     private const int DwmsbtTransientWindow = 3;
     private const int DwmColorNone = unchecked((int)0xFFFFFFFE);
+    private const string StartupRegistryPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    private const string StartupRegistryValueName = "ClipboardManager";
 
     private HwndSource? _source;
     private string _activeFilter = "All";
@@ -79,6 +81,7 @@ public partial class MainWindow : Window
         LoadStoredEntries();
         MigrateLegacyFavorites();
         LoadRetentionSetting();
+        LoadStartupSetting();
         PurgeExpiredEntries(showStatus: false);
         _cleanupTimer = new DispatcherTimer
         {
@@ -554,6 +557,76 @@ public partial class MainWindow : Window
         PurgeExpiredEntries(showStatus: true);
     }
 
+    private void LoadStartupSetting()
+    {
+        _loadingSettings = true;
+        try
+        {
+            using var startupKey = Registry.CurrentUser.OpenSubKey(StartupRegistryPath);
+            StartupToggle.IsChecked =
+                startupKey?.GetValue(StartupRegistryValueName) is string command
+                && IsCurrentExecutableCommand(command);
+        }
+        catch (Exception)
+        {
+            StartupToggle.IsChecked = false;
+        }
+        finally
+        {
+            _loadingSettings = false;
+        }
+    }
+
+    private void StartupToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loadingSettings)
+        {
+            return;
+        }
+
+        var enableStartup = StartupToggle.IsChecked == true;
+        try
+        {
+            using var startupKey = Registry.CurrentUser.CreateSubKey(StartupRegistryPath, writable: true)
+                ?? throw new InvalidOperationException("无法打开开机启动设置。");
+
+            if (enableStartup)
+            {
+                startupKey.SetValue(
+                    StartupRegistryValueName,
+                    $"\"{Environment.ProcessPath}\"",
+                    RegistryValueKind.String);
+                StatusText.Text = "已开启开机自启";
+            }
+            else
+            {
+                startupKey.DeleteValue(StartupRegistryValueName, throwOnMissingValue: false);
+                StatusText.Text = "已关闭开机自启";
+            }
+        }
+        catch (Exception)
+        {
+            _loadingSettings = true;
+            StartupToggle.IsChecked = !enableStartup;
+            _loadingSettings = false;
+            StatusText.Text = "无法修改开机自启设置";
+        }
+    }
+
+    private static bool IsCurrentExecutableCommand(string command)
+    {
+        var executablePath = Environment.ProcessPath;
+        if (string.IsNullOrWhiteSpace(executablePath))
+        {
+            return false;
+        }
+
+        return string.Equals(
+            command.Trim().Trim('"'),
+            executablePath,
+            StringComparison.OrdinalIgnoreCase);
+    }
+
     private void ClearAllButton_Click(object sender, RoutedEventArgs e)
     {
         foreach (var entry in Items.ToList())
@@ -848,7 +921,8 @@ public partial class MainWindow : Window
 
         var icon = new Forms.NotifyIcon
         {
-            Icon = System.Drawing.SystemIcons.Application,
+            Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!)
+                   ?? System.Drawing.SystemIcons.Application,
             Text = "ClipboardManager - Alt+V",
             Visible = true,
             ContextMenuStrip = menu

@@ -1,8 +1,7 @@
-# Third-Party Notices
+# 第三方声明
 
-ClipboardManager embeds **Alibaba PuHuiTi Regular** for its user interface.
+ClipboardManager 在用户界面中内置并使用 **阿里巴巴普惠体 Regular**。
 
-The bundled font file is distributed under the Apache License 2.0. Its full
-license text is included at:
+随项目分发的字体文件使用 Apache License 2.0，其完整许可证文本位于：
 
 `ClipboardManager/Assets/Fonts/LICENSE-Alibaba-PuHuiTi.txt`

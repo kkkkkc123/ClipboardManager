@@ -9,11 +9,12 @@
     <Title>ClipboardManager</Title>
     <Authors>kkkkkc123</Authors>
     <Company>kkkkkc123</Company>
-    <Description>A modern Windows clipboard manager with text, image, OCR, favorites, and automatic cleanup.</Description>
+    <Description>基于 .NET 10 和 WPF 构建的现代 Windows 剪贴板管理器，支持文本、图片、OCR、收藏和自动清理。</Description>
     <Copyright>Copyright (c) 2026 kkkkkc123</Copyright>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/kkkkkc123/ClipboardManager</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -21,10 +22,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\Icons\ClipboardManager.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <Resource Include="Assets\Fonts\Alibaba-PuHuiTi-Regular.ttf" />
+    <Resource Include="Assets\Icons\ClipboardManager.ico" />
+    <Resource Include="Assets\Icons\ClipboardManager.png" />
     <Content Include="Assets\Fonts\LICENSE-Alibaba-PuHuiTi.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

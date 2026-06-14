@@ -6,6 +6,7 @@
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
         Title="ClipboardManager"
+        Icon="Assets/Icons/ClipboardManager.ico"
         Width="900"
         Height="620"
         MinWidth="720"
@@ -299,6 +300,37 @@
                                         Margin="0,8,0,0"
                                         CornerRadius="11"
                                         Background="#0EFFFFFF">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="开机自启"
+                                                   FontSize="12"
+                                                   VerticalAlignment="Center" />
+                                        <CheckBox x:Name="StartupToggle"
+                                                  Grid.Column="1"
+                                                  Style="{StaticResource GlassToggleSwitch}"
+                                                  VerticalAlignment="Center"
+                                                  Checked="StartupToggle_Changed"
+                                                  Unchecked="StartupToggle_Changed" />
+                                        <TextBlock Grid.Row="1"
+                                                   Grid.ColumnSpan="2"
+                                                   Text="登录后自动运行"
+                                                   FontSize="10.5"
+                                                   Margin="0,5,0,0"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="{StaticResource TextSecondaryBrush}" />
+                                    </Grid>
+                                </Border>
+                                <Border Padding="10"
+                                        Margin="0,8,0,0"
+                                        CornerRadius="11"
+                                        Background="#0EFFFFFF">
                                     <StackPanel>
                                     <TextBlock Text="快捷操作" FontSize="12"
                                                Foreground="{StaticResource TextSecondaryBrush}" />
@@ -374,16 +406,24 @@
                                     Click="ClearAllButton_Click" />
                         </Grid>
 
-                        <ListBox x:Name="ClipboardList"
-                                 Grid.Row="2"
-                                 ItemsSource="{Binding ItemsView}"
-                                 ItemContainerStyle="{StaticResource ClipboardItemStyle}"
-                                 Background="Transparent"
-                                 BorderThickness="0"
-                                 FocusVisualStyle="{x:Null}"
-                                 IsTabStop="False"
-                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                 MouseDoubleClick="ClipboardList_MouseDoubleClick">
+                        <Border Grid.Row="2"
+                                CornerRadius="14"
+                                Background="#06FFFFFF"
+                                BorderBrush="#10FFFFFF"
+                                BorderThickness="1"
+                                Padding="0,3,0,3">
+                            <ListBox x:Name="ClipboardList"
+                                     ItemsSource="{Binding ItemsView}"
+                                     ItemContainerStyle="{StaticResource ClipboardItemStyle}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     FocusVisualStyle="{x:Null}"
+                                     IsTabStop="False"
+                                     ScrollViewer.CanContentScroll="False"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     VirtualizingPanel.IsVirtualizing="False"
+                                     MouseDoubleClick="ClipboardList_MouseDoubleClick">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <Grid>
@@ -549,7 +589,8 @@
                                     </DataTemplate.Triggers>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
-                        </ListBox>
+                            </ListBox>
+                        </Border>
 
                         <StackPanel x:Name="EmptyState"
                                     Grid.Row="2"

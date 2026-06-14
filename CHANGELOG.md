@@ -1,13 +1,23 @@
-# Changelog
+# 更新日志
+
+## 1.1.0 - 2026-06-14
+
+- 新增当前用户级开机自启功能，无需管理员权限
+- 新增 ClipboardManager 专属应用图标，并应用于程序、窗口和系统托盘
+- 重新设计内容区滚动条，使其符合液态玻璃界面风格
+- 将内容列表改为像素级滚动，可停留在任意位置
+- 修复滚动滑块长度变化、右侧圆角被裁切的问题
+- 优化开机自启设置卡片的文字布局
+- 将项目说明、更新日志和项目元数据更新为中文
 
 ## 1.0.0 - 2026-06-14
 
-- Added persistent text and image clipboard history
-- Added local Windows OCR with selectable text results
-- Added favorites with saved dates
-- Added configurable automatic cleanup from 1 to 10 days
-- Added SQLite persistence and legacy data migration
-- Added global `Alt+V` shortcut and automatic paste
-- Added system tray integration
-- Added image preview, copy, save, and OCR actions
-- Added liquid-glass inspired WPF interface
+- 支持文本和图片剪贴板历史
+- 支持 Windows 本地 OCR 和可选择的识别结果
+- 支持收藏内容及收藏日期
+- 支持 1 至 10 天自动清理，收藏内容永久保留
+- 使用 SQLite 持久化保存数据并迁移旧版本数据
+- 支持全局快捷键 `Alt+V` 和自动粘贴
+- 支持系统托盘
+- 支持图片预览、复制、保存和 OCR
+- 使用液态玻璃风格 WPF 界面
